@@ -1,5 +1,4 @@
-* Development setup
-  * TODO
+* [Development setup](https://github.com/stumash/CoursePlanner/wiki/Development-Setup)
 * User Guide
   * TODO
 * Dev Tips/Miscellaneous
