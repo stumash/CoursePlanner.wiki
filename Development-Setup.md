@@ -22,7 +22,7 @@ related to that course. (See courseInfo database below).
 
     GET `allsequences` - request this function to the server (no params) and it responds with a list of all the recommended course sequences we support (See courseSequences database below).
 
-2. Our `MongoDB database server`, started via `sudo mongod --dbpath=/opt/cp-course-db &`. This database contains very important data related to the functioning of the website: 
+2. Our `MongoDB database server`, started via `sudo mongod --dbpath=/opt/cp-course-db &`. We have two databases `courseplannerdb` (used only by prod version of website) and `courseplannerdb-dev` (shared by all development versions of website). Each database contains important data related to the functioning of the website: 
 
     `courseInfo` which represents information related to individual courses such as name, credits, pre-requisites, etc. 
 
