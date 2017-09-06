@@ -89,7 +89,7 @@ You can also add the optional `--verbose` command if you wish to see the output 
 
 ### Webscraping
 
-Finally, in the unlikely event that someone other than David or Stu works on webscraping, you can run the webscrapers 
+Finally, in the unlikely event that someone other than David or Stu works on webscraping, you can run the webscrapers via `sh scrapeTheWeb.sh` with or without the `--prod` option.
 
 You can sync up the webscraper which runs in the cron job by running `deployScraper.sh`. 
 
