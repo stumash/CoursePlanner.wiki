@@ -54,7 +54,7 @@ This is needed for step 2 of `deploy.sh`'s operations below.
 
 #### 3. Get yourself authorized with the server
 
-Username/Password signon is disabled for our server for security, so you will need to authenticate via private key. Github provides a [great guide](https://help.github.com/enterprise/2.10/user/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) on how to generate such a key. Once you have your key generated (it will probably located at `~/.ssh/id_rsa`), send the private key (not .pub) to Stu, Peter or David so one of them can add you to our list of allowed users. To make sure that you can sign on, try to ssh into the server: `ssh david@conucourseplanner.online`.
+Username/Password signon is disabled for our server for security, so you will need to authenticate via private key. Github provides a [great guide](https://help.github.com/enterprise/2.10/user/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) on how to generate such a key. Once you have your key generated (it will probably located at `~/.ssh/id_rsa`), send the private key (not .pub) to Stu, Peter or David so one of them can add you to our list of allowed users. To verify that you have access, try to ssh into the server: `ssh david@conucourseplanner.online`.
 
 This is needed for step 3 of `deploy.sh`'s operations below.
 
