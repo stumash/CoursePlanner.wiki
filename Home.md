@@ -1,4 +1,4 @@
-NOTE: Below is background information/general docs on the topic of this project. If want to know how to be able to build & deploy the project then please read [Installing the dependencies and deploying the project](/stumash/CoursePlanner/wiki/Deployment-Guide)
+NOTE: Below is background information/general docs on the topic of this project. If want to know how to be able to build & deploy the project then please read our [Deployment Guide](/stumash/CoursePlanner/wiki/Deployment-Guide)
 
 The server we use to host our website is rented from Digital Ocean. The operating system is CentOS 7 and its IP address is `138.197.6.26` but all you have to remember is our domain name: `conucourseplanner.online`. If you can remember the name but need to know the IP address, you can always run `nslookup conucourseplanner.online`. Unfortunately all devs currently sign onto the server as the same user: `david`. This quirk may change in the future.
 
