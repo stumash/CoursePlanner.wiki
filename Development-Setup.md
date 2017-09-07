@@ -10,7 +10,7 @@ The server we use to host our website is rented from Digital Ocean. The operatin
 
 We have three processes related to this project which are constantly running on the server:
 
-#### 1. Our main `Tomcat server`
+#### 1. Our main Tomcat server
 
 - Installed at `/opt/tomcat` 
 - Started via `sudo systemctl start tomcat`
@@ -27,7 +27,7 @@ POST `export` - send a sequence to the server and it responds with downloadable 
 
 GET `allsequences` - request this function to the server (no params) and it responds with a list of all the recommended course sequences we support (See courseSequences database below).
 
-#### 2. Our `MongoDB database server`
+#### 2. Our MongoDB database server
 
 - started via `sudo mongod --dbpath=/opt/cp-course-db &` 
 
@@ -39,7 +39,7 @@ We have two databases `courseplannerdb` (used only by prod version of website) a
 
 The backend of our website (the REST API) communicates with this server in order to perform the aforementioned functions.
 
-#### 3. Our `webscraper cron job`
+#### 3. Our webscraper cron job
 
 - Crontab entry: `0 0 * * * sh /opt/cp-webscraping/scrapeTheWeb.sh --prod` 
 
