@@ -38,7 +38,7 @@ This is needed for step 3 of `deploy.sh`'s operations below.
 
 ### Deployment
 
-Our project deployment process involves running our deploy script `deploy.sh`.
+To build the project and deploy it to your url, use our deploy script: `deploy.sh`.
 
 This shell script requires 1 command line option in order to execute. This option defines how the project will be built (either `development` mode or `production` mode) as well as its final destination (this affects the URL you will type into the browser to view the site).
 
