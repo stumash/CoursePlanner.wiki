@@ -1,4 +1,4 @@
-* [Development setup](https://github.com/stumash/CoursePlanner/wiki/Development-Setup)
+* [Deployment Guide](https://github.com/stumash/CoursePlanner/wiki/Deployment-Guide)
 * User Guide
   * TODO
 * Dev Tips/Miscellaneous
