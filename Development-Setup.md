@@ -29,7 +29,8 @@ GET `allsequences` - request this function to the server (no params) and it resp
 
 #### 2. Our MongoDB database server
 
-- started via `sudo mongod --dbpath=/opt/cp-course-db &` 
+- Started via `sudo mongod --dbpath=/opt/cp-course-db &` 
+- View contents of db via `mongo` (this command starts the [mongo shell](https://docs.mongodb.com/getting-started/shell/client/))
 
 We have two databases `courseplannerdb` (used only by prod version of website) and `courseplannerdb-dev` (shared by all development versions of website). Each database contains important data related to the functioning of the website: 
 
