@@ -1,4 +1,4 @@
-* [General project docs]()
-* [Deployment Guide](https://github.com/stumash/CoursePlanner/wiki/Deployment-Guide)
+* [General project docs](/stumash/CoursePlanner/wiki/General)
+* [Deployment Guide](/stumash/CoursePlanner/wiki/Deployment-Guide)
 * Dev Tips/Miscellaneous
-  * [windows line endings in git](https://github.com/stumash/CoursePlanner/wiki/Windows-Line-Endings-and-Git)
+  * [windows line endings in git](/stumash/CoursePlanner/wiki/Windows-Line-Endings-and-Git)
