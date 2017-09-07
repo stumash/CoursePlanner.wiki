@@ -10,7 +10,12 @@ The server we use to host our website is rented from Digital Ocean. The operatin
 
 We have three processes related to this project which are constantly running on the server:
 
-1. Our main `Tomcat server`, installed at `/opt/tomcat` and started via `sudo systemctl start tomcat`. This serves the frontend to all clients as well as a REST API. Our REST API provides a number of functions callable by the client via AJAX requests in the front end. These functions include but are not limited to:
+#### 1. Our main `Tomcat server`
+
+- Installed at `/opt/tomcat` 
+- Started via `sudo systemctl start tomcat`
+
+This serves the frontend to all clients as well as a REST API. Our REST API provides a number of functions callable by the client via AJAX requests in the front end. These functions include but are not limited to:
 
     POST `validate` -  send a sequence to the server and it responds with an indication of whether the sequence is valid or 
 not. If invalid, it provides the list of issues which caused validation to fail.
@@ -22,7 +27,11 @@ related to that course. (See courseInfo database below).
 
     GET `allsequences` - request this function to the server (no params) and it responds with a list of all the recommended course sequences we support (See courseSequences database below).
 
-2. Our `MongoDB database server`, started via `sudo mongod --dbpath=/opt/cp-course-db &`. We have two databases `courseplannerdb` (used only by prod version of website) and `courseplannerdb-dev` (shared by all development versions of website). Each database contains important data related to the functioning of the website: 
+#### 2. Our `MongoDB database server`
+
+- started via `sudo mongod --dbpath=/opt/cp-course-db &` 
+
+We have two databases `courseplannerdb` (used only by prod version of website) and `courseplannerdb-dev` (shared by all development versions of website). Each database contains important data related to the functioning of the website: 
 
     `courseInfo` which represents information related to individual courses such as name, credits, pre-requisites, etc. 
 
@@ -30,7 +39,11 @@ related to that course. (See courseInfo database below).
 
     The backend of our website (the REST API) communicates with this server in order to perform the aforementioned functions.
 
-3. Our `webscraper cron job`, crontab entry: `0 0 * * * sh /opt/cp-webscraping/scrapeTheWeb.sh --prod`. This is a [cron job](https://en.wikipedia.org/wiki/Cron) which periodically (currently every 24 hours) runs a shell script which performs all of our data acquisition (scraping) by downloading various public concordia webpages, pulling and formatting relevant data out of the pages, then storing the results in the `MongoDB database`. The fact that it runs periodically ensures that changes to the concordia site will be continuously integrated into our database.
+#### 3. Our `webscraper cron job`
+
+- Crontab entry: `0 0 * * * sh /opt/cp-webscraping/scrapeTheWeb.sh --prod` 
+
+This is a [cron job](https://en.wikipedia.org/wiki/Cron) which periodically (currently every 24 hours) runs a shell script which performs all of our data acquisition (scraping) by downloading various public concordia webpages, pulling and formatting relevant data out of the pages, then storing the results in the `MongoDB database`. The fact that it runs periodically ensures that changes to the concordia site will be continuously integrated into our database.
 
 ## Installing the dependencies and deploying the project
 
