@@ -1,6 +1,4 @@
-# ConU Course Planner Development Setup
-
-Welcome to ConU Course Planner. Below is a guide to getting set up with our development process so that you can start contributing to our project 😄.
+Below is a guide to getting set up with our development process so that you can start contributing to our project 😄.
 
 ## Installing the dependencies and deploying the project
 
