@@ -57,6 +57,8 @@ You can also add the optional `--verbose` command if you wish to see the output 
 
 ### Webscraping
 
+Note that since webscraping isn't part of the webapp, there is no need to read this section unless you are actually changing anything in this folder.
+
 You can run the webscrapers via `sh scrapeTheWeb.sh` with or without the `--prod` option. You can also run the individual scrapers and storers if you wish, just check out the contents of `scrapeTheWeb.sh`.
 
 You can sync up the webscraper which runs in the cron job with whatever you have locally by running `deployScraper.sh`. 
