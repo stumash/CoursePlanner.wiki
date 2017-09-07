@@ -4,7 +4,7 @@ Welcome to ConU Course Planner. Below is a guide to getting set up with our deve
 
 ## A bit on our tech setup
 
-NOTE: This is only background information - if you simply want to be able to deploy the project then skip to the next section [Installing the dependencies and deploying the project](#installing-the-dependencies-and-deploying-the-project)
+NOTE: This is only background information - if you only want to be able to deploy the project then skip to the next section [Installing the dependencies and deploying the project](#installing-the-dependencies-and-deploying-the-project)
 
 The server we use to host our website is rented from Digital Ocean. The operating system is CentOS 7 and its IP address is `138.197.6.26` but all you have to remember is our domain name: `conucourseplanner.online`. If you can remember the name but need to know the IP address, you can always run `nslookup conucourseplanner.online`. Unfortunately all devs currently sign onto the server as the same user: `david`. This quirk may change in the future.
 
