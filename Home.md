@@ -1,4 +1,4 @@
-## A bit on our tech setup
+## Tech setup/General docs
 
 NOTE: Below is background information/general docs on the topic of this project. If you only want to be able to deploy the project then please read [Installing the dependencies and deploying the project](#installing-the-dependencies-and-deploying-the-project)
 
