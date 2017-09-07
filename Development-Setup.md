@@ -33,11 +33,11 @@ GET `allsequences` - request this function to the server (no params) and it resp
 
 We have two databases `courseplannerdb` (used only by prod version of website) and `courseplannerdb-dev` (shared by all development versions of website). Each database contains important data related to the functioning of the website: 
 
-    `courseInfo` which represents information related to individual courses such as name, credits, pre-requisites, etc. 
+`courseInfo` which represents information related to individual courses such as name, credits, pre-requisites, etc. 
 
-    `courseSequences` which represents the sequence of courses recommended to students by Concordia that they should take from their first to last semester. 
+`courseSequences` which represents the sequence of courses recommended to students by Concordia that they should take from their first to last semester. 
 
-    The backend of our website (the REST API) communicates with this server in order to perform the aforementioned functions.
+The backend of our website (the REST API) communicates with this server in order to perform the aforementioned functions.
 
 #### 3. Our `webscraper cron job`
 
