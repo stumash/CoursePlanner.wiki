@@ -17,15 +17,15 @@ We have three processes related to this project which are constantly running on 
 
 This serves the frontend to all clients as well as a REST API. Our REST API provides a number of functions callable by the client via AJAX requests in the front end. These functions include but are not limited to:
 
-    POST `validate` -  send a sequence to the server and it responds with an indication of whether the sequence is valid or 
+POST `validate` -  send a sequence to the server and it responds with an indication of whether the sequence is valid or 
 not. If invalid, it provides the list of issues which caused validation to fail.
 
-    POST `courseinfo` - send a course code to the server (e.g. `COMP 248`, `COMP 249`) and it will respond with the info 
+POST `courseinfo` - send a course code to the server (e.g. `COMP 248`, `COMP 249`) and it will respond with the info 
 related to that course. (See courseInfo database below).
 
-    POST `export` - send a sequence to the server and it responds with downloadable URL which provides a file containing the sequence in question in a human readable format (either `PDF` or `Markdown`).
+POST `export` - send a sequence to the server and it responds with downloadable URL which provides a file containing the sequence in question in a human readable format (either `PDF` or `Markdown`).
 
-    GET `allsequences` - request this function to the server (no params) and it responds with a list of all the recommended course sequences we support (See courseSequences database below).
+GET `allsequences` - request this function to the server (no params) and it responds with a list of all the recommended course sequences we support (See courseSequences database below).
 
 #### 2. Our `MongoDB database server`
 
