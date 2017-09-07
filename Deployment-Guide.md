@@ -49,7 +49,7 @@ You can also add the optional `--verbose` command if you wish to see the output 
 - To deploy to production: `sh deploy.sh prod` - Then visit `conucourseplanner.online` to view the site.
 - To deploy to your personal URL: `sh deploy.sh yourName` - then take the first letter of yourName and visit `conucourseplanner.online/courseplanner{firstLetter}` to view the site. For example, `sh deploy.sh david` would result in the url `conucourseplanner.online/couresplannerd`
 
-#### Underneath the hood, `deploy.sh` performs three operations:
+#### When ran, `deploy.sh` performs three operations:
 
 1. Build/compile the frontend React code.
 2. Build/compile the backend Java EE code and package it all together with the frontend assets (html, css, js) into a final build file: `courseplanner.war` - .war is similar to .zip so you can inspect it with winrar or an equivalent program
