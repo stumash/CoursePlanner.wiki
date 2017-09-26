@@ -21,6 +21,8 @@ POST `export` - send a sequence to the server and it responds with downloadable 
 
 GET `allsequences` - request this function to the server (no params) and it responds with a list of all the recommended course sequences we support (See courseSequences database below).
 
+We have some rudimentary logging done by our backend via `log4j`. Normal logs (done with `logger.info()` in the Java code) will be written to the file named `/opt/tomcat/logs/courseplanner.log` and system logs (done with `System.out.print()`, `System.err.print()`, `Exception.printStackTrace()`) are written to `/opt/tomcat/logs/catalina.out`.
+
 #### 2. Our MongoDB database server
 
 - Started via `sudo mongod --dbpath=/opt/cp-course-db &` 
