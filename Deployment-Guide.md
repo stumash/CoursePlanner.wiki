@@ -12,19 +12,19 @@ Once node is installed on your computer, navigate to the root directory of the p
 
 Note that in this case node is not being used as a server, but instead as a sort of compiler via [babel](https://babeljs.io/) and [browserify](http://browserify.org/).
 
-This is needed for step 1 of `deploy.sh`'s operations below.
+This is needed for step 1 of `buildAndDeploy.sh`'s operations below.
 
 #### 2. Install [maven](https://maven.apache.org/)
 
 This is used as a java package manager as well as a compiler/build tool.
 
-This is needed for step 2 of `deploy.sh`'s operations below.
+This is needed for step 2 of `buildAndDeploy.sh`'s operations below.
 
 #### 3. Get yourself authorized with the server
 
 Username/Password signon is disabled for our server for security, so you will need to authenticate via private key. Github provides a [great guide](https://help.github.com/enterprise/2.10/user/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) on how to generate such a key. Once you have your key generated (it will probably located at `~/.ssh/id_rsa.pub`), send the public key (.pub) to Stu, Peter or David so one of them can add you to our list of allowed users. To verify that you have access, try to ssh into the server: `ssh david@conucourseplanner.online`.
 
-This is needed for step 3 of `deploy.sh`'s operations below.
+This is needed for step 3 of `buildAndDeploy.sh`'s operations below.
 
 #### 4. Request a personal URL to deploy to
 
@@ -34,7 +34,7 @@ OR
 
 If you've completed step 3 already then you can do this yourself as long as you know the password for `david` on the server (needed to use `sudo`). Simply use the first letter of your name to form the name of your folder: `courseplanner{firstLetter}`. The following are already taken: `courseplannerd`, `courseplanners`, `courseplannerp`, `courseplannerj`, `courseplannerm`. Then run the following command: `sudo cp -p ROOT.war couresplanner{firstLetter}.war`. Give Tomcat about a minute to load the new site, then visit your unique testing URL: `conucourseplanner.online/courseplanner{firstLetter}`
 
-This is needed for step 3 of `deploy.sh`'s operations below.
+This is needed for step 3 of `buildAndDeploy.sh`'s operations below.
 
 ### Deployment
 
