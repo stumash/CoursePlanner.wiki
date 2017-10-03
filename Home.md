@@ -26,18 +26,24 @@ We have some rudimentary logging done by our backend via `log4j`. Normal logs (d
 #### 2. Our MongoDB database server
 
 - Started via `sudo mongod --dbpath=/opt/cp-course-db &` 
-- View contents of db via `mongo` (this command starts the [mongo shell](https://docs.mongodb.com/getting-started/shell/client/))
+- View contents of db via `mongo -u username -p password --authenticationDatabase=admin` (this command starts the [mongo shell](https://docs.mongodb.com/getting-started/shell/client/))
+
+Two users are allowed to interact with the DB:
+
+- User 1: username=username, password=password - this user has read-only access
+
+- User 2: username=tranzoneAdmin password={secret} - this user has read+write access and admin rights (manage users)
 
 The backend of our website (the REST API) communicates with this server in order to perform the aforementioned functions.
 
-We have two databases `courseplannerdb` (used only by prod version of website) and `courseplannerdb-dev` (shared by all development versions of website). Each database contains documents of two important data types related to the functioning of the website: 
+We have two databases `courseplannerdb` (used only by prod version of website) and `courseplannerdb-dev` (shared by all development versions of website). Each database contains two collections:
 
-[`courseInfo`](/stumash/CoursePlanner/blob/master/webscraping/courseInfo/storing/courseInfoSchema.json) which represents information related to individual courses such as name, credits, pre-requisites, etc. 
+[`courseData`](/stumash/CoursePlanner/blob/master/webscraping/courseInfo/storing/courseInfoSchema.json) which represents information related to individual courses such as name, credits, pre-requisites, etc. 
 
 [`courseSequences`](/stumash/CoursePlanner/blob/master/webscraping/courseSequences/storing/courseSequenceSchema.json) which represents the sequence of courses recommended to students by Concordia that they should take from their first to last semester. 
 
 #### 3. Our webscraper cron job
 
-- Crontab entry: `0 0 * * * sh /opt/cp-webscraping/scrapeTheWeb.sh --prod` 
+- Crontab entry: `0 0 * * * sh /opt/cp-webscraping/scrapeTheWeb.sh "$(< ~/tranzoneAdminPass.txt)" --prod`
 
 This is a [cron job](https://en.wikipedia.org/wiki/Cron) which periodically (currently every 24 hours) runs a shell script which performs all of our data acquisition (scraping) by downloading various public concordia webpages, pulling and formatting relevant data out of the pages, then storing the results in the `MongoDB database`. The fact that it runs periodically ensures that changes to the concordia site will be continuously integrated into our database.
