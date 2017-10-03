@@ -1,5 +1,7 @@
 NOTE: Below is background information/general docs on the topic of this project. If want to know how to be able to build & deploy the project then please read our [Deployment Guide](/stumash/CoursePlanner/wiki/Deployment-Guide)
 
+### Our server
+
 The server we use to host our website is rented from Digital Ocean. The operating system is CentOS 7 and its IP address is `138.197.6.26` but all you have to remember is our domain name: `conucourseplanner.online`. If you can remember the name but need to know the IP address, you can always run `nslookup conucourseplanner.online`. Unfortunately all devs currently sign onto the server as the same user: `david`. This quirk may change in the future.
 
 We have three processes related to this project which are constantly running on the server:
@@ -47,3 +49,7 @@ We have two databases `courseplannerdb` (used only by prod version of website) a
 - Crontab entry: `0 0 * * * sh /opt/cp-webscraping/scrapeTheWeb.sh "$(< ~/tranzoneAdminPass.txt)" --prod`
 
 This is a [cron job](https://en.wikipedia.org/wiki/Cron) which periodically (currently every 24 hours) runs a shell script which performs all of our data acquisition (scraping) by downloading various public concordia webpages, pulling and formatting relevant data out of the pages, then storing the results in the `MongoDB database`. The fact that it runs periodically ensures that changes to the concordia site will be continuously integrated into our database.
+
+### React frontend
+
+We have built a frontend to our application using react/ES6, and we build/compile it with babel and browserify.
