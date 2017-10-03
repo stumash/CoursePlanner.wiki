@@ -59,6 +59,6 @@ You can also add the optional `--verbose` command if you wish to see the output 
 
 Note that since webscraping isn't part of the webapp, there is no need to read this section unless you are actually changing anything in this folder.
 
-You can run the webscrapers via `sh scrapeTheWeb.sh` with or without the `--prod` option. You can also run the individual scrapers and storers if you wish, just check out the contents of `scrapeTheWeb.sh` to learn how to do so.
+Before you can run the webscrapers you'll need to get a hold of the DB password for write access and store it in a file (e.g. `tranzoneAdminPass.txt`). You can then run the webscrapers via `sh scrapeTheWeb.sh "$(< tranzoneAdminPass.txt)"` with or without the `--prod` option. You can also run the individual scrapers and storers if you wish, just check out the contents of `scrapeTheWeb.sh` to learn how to do so.
 
 You can sync up the webscraper which runs in the cron job with whatever you have locally by running `deployScraper.sh`. 
