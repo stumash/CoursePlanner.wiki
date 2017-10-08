@@ -25,6 +25,8 @@ GET `allsequences` - request this function to the server (no params) and it resp
 
 We have some rudimentary logging done by our backend via `log4j`. Normal logs (done with `logger.info()` in the Java code) will be written to the file named `/opt/tomcat/logs/courseplanner.log` and system logs (done with `System.out.print()`, `System.err.print()`, `Exception.printStackTrace()`) are written to `/opt/tomcat/logs/catalina.out`.
 
+*IMPORTANT*: We are currently (as of Oct 8th, 2017) running tomcat with memory profiling enabled. This was done by updating `/opt/tomcat/bin/setenv.sh`, adding the options `-agentpath:/opt/yourkit/YourKit-JavaProfiler-2017.02/bin/linux-x86-64/libyjpagent.so` and `-XX:+HeapDumpOnOutOfMemoryError` to the `CATALINA_OPTS` variable. This change can be reverted by replacing `setenv.sh` with the default one that comes with tomcat which I backed up in a file called `setenv.backup.sh`
+
 #### 2. Our MongoDB database server
 
 - Started via `sudo mongod --dbpath=/opt/cp-course-db &` 
