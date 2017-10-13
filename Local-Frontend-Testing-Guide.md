@@ -27,10 +27,10 @@ _maven does not need to be installed for this to work_
     ```
     On Linux
     ```
-    # Start nginx
+    # start nginx
     sudo ./nginx
 
-    # Stop nginx
+    # stop nginx
     sudo ./nginx -s stop
     ```
 
