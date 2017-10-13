@@ -14,7 +14,7 @@ _maven does not need to be installed for this to work_
 
 1. Open IntelliJ, go to Settings -> Build, Execution, Deployment --> Debugger --> Built-in server and make note of the listed port number (I believe the default is 63342).
 
-2. Navigate to the `conf/` folder in the location where you installed nginx. Open up the file name `nginx.conf` and replace the contents of the file with my [configuration sample file](https://github.com/stumash/CoursePlanner/blob/4f2bb6438a914553db7ef0b7269dd399a0451240/docs/nginxConfigurationSample.conf).
+2. Navigate to the `conf/` folder in the location where you installed nginx. Open up the file named `nginx.conf` and replace the contents of the file with my [configuration sample file](https://github.com/stumash/CoursePlanner/blob/4f2bb6438a914553db7ef0b7269dd399a0451240/docs/nginxConfigurationSample.conf).
 
 3. If needed, replace the port number (127.0.0.1:*63342*) with the one you found in step 1.
 
