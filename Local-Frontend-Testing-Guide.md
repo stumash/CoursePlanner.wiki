@@ -20,13 +20,18 @@ _maven does not need to be installed for this to work_
 
 4. Start nginx by navigating to the location where you installed nginx and run the program:
 
-    On Windows
+    On Windows (in git bash)
     ```
+    # hit Ctrl+C to stop it
     ./nginx.exe
     ```
     On Linux
     ```
+    # Start nginx
     sudo ./nginx
+
+    # Stop nginx
+    sudo ./nginx -s stop
     ```
 
 ### Testing the site
