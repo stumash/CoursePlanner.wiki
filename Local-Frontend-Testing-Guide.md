@@ -46,3 +46,5 @@ _maven does not need to be installed for this to work_
 2. Open up `localhost` on your browser or click the link: http://localhost/
 
 3. Make changes to code (I reccomend changing a string value in `src/main/webapp/babel-src/util.js`), do step 1 then refresh the page.
+
+_Don't forget that for this specific setup, you will need both IntelliJ and nginx to be running otherwise http://localhost/ won't work_
