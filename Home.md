@@ -26,7 +26,7 @@ Two users are allowed to interact with the DB:
 
 - User 1: username=username, password=password - this user has read-only access
 
-- User 2: username=tranzoneAdmin password={secret} - this user has read+write access and admin rights (manage users)
+- User 2: username=tranzoneAdmin password={secret} - this user is the dbOwner. he is god. he can create. he can destroy. fear god.
 
 The backend of our website (the REST API) communicates with this server in order to perform the aforementioned functions.
 
