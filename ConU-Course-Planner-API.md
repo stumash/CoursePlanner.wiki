@@ -25,7 +25,7 @@ By passing in a course code, you can get all of its relevant information such as
 
 Request
 ```
-curl -H "Content-Type: application/json" -X POST -d '{"code": "COMP 248"}' http://conucourseplanner.online/courseinfo
+curl -H "Content-Type: application/json" -X POST -d '{"code": "COMP 248"}' http://conucourseplanner.online/api/courseinfo
 ```
 Response
 ```
