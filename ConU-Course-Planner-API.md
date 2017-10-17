@@ -1,6 +1,8 @@
 # Our REST API
 
-Under the hood, ConU Course Planner uses a set of HTTP web resources built for Concordia University useful for viewing individual courses' info & department-recommended course sequences, and validating/exporting user-defined course sequences. This REST API is open to be used by anyone. If you find our tools useful, feel free to use this API to build an entirely separate application of your own!
+Under the hood, ConU Course Planner uses a set of HTTP web resources built for Concordia University useful for viewing individual courses' info & department-recommended course sequences, and validating/exporting user-defined course sequences. 
+
+This REST API is open to be used by anyone. If you find our tools useful, feel free to use this API to build an entirely separate application of your own!
 
 Below lies a list of all of the endpoints (URLs) we provide, along with the expected request/response bodies. You can paste any of the `curl` commands from the examples into git bash on windows or the regular terminal on most linux distributions to test the API yourself. You could also use something like [postman](https://www.getpostman.com/).
 
