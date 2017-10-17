@@ -17,4 +17,10 @@ By passing in a course code, you can get all of its relevant information such as
 
 ### Expected response format:
 
-#### to be continued
+- If the course does not exist, the server will response with an empty object: `{}`
+
+- If the request succeeds, the response body will be an object containing many properties related to the course in question. We have defined the exact format of this object in a [json-schema](http://json-schema.org/) file which you can view [here](/stumash/CoursePlanner/blob/master/webscraping/courseInfo/storing/courseInfoSchema.json).
+
+## POST /api/export
+
+_to be continued_
