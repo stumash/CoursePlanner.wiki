@@ -39,9 +39,7 @@ Response
    "tutorialHours":"two hours per week",
    "labHours":"one hour per week",
    "requirements":{  
-      "prereqs":[  
-
-      ],
+      "prereqs":[],
       "coreqs":[  
          [  
             "MATH 204"
