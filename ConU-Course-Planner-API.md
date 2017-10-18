@@ -1,4 +1,4 @@
-#### Table of contents:
+## Table of contents:
 - [Introduction](#our-rest-api)
 - API
   - [courseinfo](#post-apicourseinfo)
