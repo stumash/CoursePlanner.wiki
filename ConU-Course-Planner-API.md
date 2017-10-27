@@ -4,7 +4,7 @@
   - [courseinfo](#post-apicourseinfo)
   - [filtercoursecodes](#post-apifiltercoursecodes)
   - [allsequences](#get-apiallsequences)
-  - [coursesequences](#post-apicoursesequences)
+  - [recommendedsequence](#post-apirecommendedsequence)
   - [validate](#post-apivalidate)
   - [export](#post-apiexport)
 
