@@ -136,9 +136,9 @@ Response
 ```
 Please paste the raw json into a [beautifier](https://jsonformatter.curiousconcept.com/) for optimal viewing.
 
-## POST /api/coursesequences
+## POST /api/recommendedsequence
 
-By passing in the ID of one of our supported programs, you can get the recommended sequence associated with that program filled with the complete course info for each contained course.
+By passing in the ID of one of our supported programs (see [allsequences](#get-apiallsequences)), you can get the recommended sequence associated with that program filled with the complete course info for each contained course.
 
 ### Request parameter(s):
 
@@ -149,11 +149,11 @@ By passing in the ID of one of our supported programs, you can get the recommend
 
 ### Expected response format:
 
-- If the request succeeds, it will return an object with one property: `response`
+- If the request succeeds, it will return an object with one property: `courseSequenceObject`
 
-- If the sequence does not exist, the `response` property will have the following string value: `Sequence ID not found`
+- If the sequence does not exist, the `courseSequenceObject` property will be an empty object: `{}`
 
-- If the sequence exists, the `response` property will be an object containing the recommended sequence of courses. We have defined the format of this object in a [json-schema](http://json-schema.org/) file which you can view [here](/stumash/CoursePlanner/blob/master/webscraping/courseSequences/storing/courseSequenceSchema.json). There is an important difference with this object though, which is that all the contained course objects will actually be filled with all of their respective info, corresponding to our [course info json schema spec](/stumash/CoursePlanner/blob/master/webscraping/courseInfo/storing/courseInfoSchema.json).
+- If the sequence exists, the `courseSequenceObject` property will be an object containing the recommended sequence of courses. We have defined the format of this object in a [json-schema](http://json-schema.org/) file which you can view [here](/stumash/CoursePlanner/blob/master/webscraping/courseSequences/storing/courseSequenceSchema.json). There is an important difference with this object though, which is that all the contained course objects will actually be filled with all of their respective info, corresponding to our [course info json schema spec](/stumash/CoursePlanner/blob/master/webscraping/courseInfo/storing/courseInfoSchema.json).
 
 ### Example 1 - invalid `sequenceID`:
 
