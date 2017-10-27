@@ -122,7 +122,7 @@ By performing a GET at this url, you can get the list of the IDs of every progra
 
 ### Expected response format:
 
-- The response for this resource is a simple JSON array of strings, where each string is a sequence ID the likes of which you can pass to [coursesequences](#post-apicoursesequences) as the value of the `sequenceID` request property.
+- The response for this resource is a simple JSON array of strings, where each string is a sequence ID the likes of which you can pass to [recommendedsequence](#post-apirecommendedsequence) as the value of the `sequenceID` request property.
 
 ### Example:
 
