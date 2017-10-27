@@ -42,6 +42,14 @@ We have two databases `courseplannerdb` (used only by prod version of website) a
 
 This is a [cron job](https://en.wikipedia.org/wiki/Cron) which periodically (currently every 24 hours) runs a shell script which performs all of our data acquisition (scraping) by downloading various public concordia webpages, pulling and formatting relevant data out of the pages, then storing the results in the `MongoDB database`. The fact that it runs periodically ensures that changes to the concordia site will be continuously integrated into our database.
 
+### Travis CI integration
+
+As per our [.travis.yml](/stumash/CoursePlanner/blob/master/.travis.yml) file, we have set up Travis Continuous Integration. As such, each time a commit is pushed upstream, travis will attempt to build our application through our top-level build script: `/scripts/buildApp.sh`. In the case that the commit is made to the master branch, Travis will also deploy our application as well as our webscraping sources to our production hosting environment.
+
+This ensures that all of our commits to master get automatically deployed to the actual website, meaning that we will *only* do manual deploys during development.
+
+We also have a little picture on our repository's front-page README file which displays the current build status of the master branch (passing/failing).
+
 ### React frontend
 
 We have built a frontend to our application using react/ES6, and we build/compile it with babel and browserify.
