@@ -36,20 +36,27 @@ _maven does not need to be installed for this to work_
 
 ### Testing the site
 
-1. Navigate to the root folder of the project and run the frontend build command(s):
-    
-    Install node dependencies if needed
-    ```
-    npm install
-    ```
+- Before anything, install node dependencies if needed: `npm install`
+
+
+1. Navigate to the root folder of the project and run the frontend build or watch command(s):
 
     Build frontend
     ```
     npm run build-dev
     ```
 
+    **OR**
+
+    Watch frontend
+    ```
+    npm run watch
+    ```
+
 2. Open up `localhost` on your browser or click the link: http://localhost/
 
-3. Make changes to code (I reccomend changing a string value in `src/main/webapp/babel-src/util.js`), do step 1 then refresh the page.
+3. Make changes to code (I recommend changing a string value in `src/main/webapp/babel-src/util.js` to check that it's working).
+
+4. If you ran the watch command, wait a few seconds for the build to finish then refresh the page. Else, the frontend will not be built automatically when you edit the source files so you must repeat step 1 then refresh the page.
 
 _Don't forget that for this specific setup, you will need both IntelliJ and nginx to be running otherwise http://localhost/ won't work_
