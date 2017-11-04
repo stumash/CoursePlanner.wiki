@@ -53,7 +53,7 @@ _maven does not need to be installed for this to work_
     npm run watch
     ```
 
-2. Open up `localhost` on your browser or click the link: http://localhost/
+2. Type `localhost` in your browser window or click the link: http://localhost/
 
 3. Make changes to code (I recommend changing a string value in `src/main/webapp/babel-src/util.js` to check that it's working).
 
