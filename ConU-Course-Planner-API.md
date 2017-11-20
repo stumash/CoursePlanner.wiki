@@ -5,7 +5,7 @@
   - [filtercoursecodes](#post-apifiltercoursecodes)
   - [allsequences](#get-apiallsequences)
   - [recommendedsequence](#post-apirecommendedsequence)
-  - [validate](#post-apivalidate)
+  - [~validate~](#post-apivalidate) - to be updated
   - [~export~](#post-apiexport) - to be updated
 
 ## Our REST API
