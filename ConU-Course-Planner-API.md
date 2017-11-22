@@ -6,7 +6,7 @@
   - [allsequences](#get-apiallsequences)
   - [recommendedsequence](#post-apirecommendedsequence)
   - [~validate~](#post-apivalidate) - to be updated
-  - [~export~](#post-apiexport) - to be updated
+  - [export](#post-apiexport)
 
 ## Our REST API
 
