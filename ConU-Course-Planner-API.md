@@ -196,7 +196,7 @@ _TBD_
 
 ## POST /api/export
 
-By passing in a course sequence object, you can get a downloadable link to an exported, human-readable version of it.
+By passing in a course sequence object, you can get a downloadable link to an exported, human-readable version of it. We currently support two types of exports: table and list.
 
 ### Request parameter(s):
 
@@ -208,19 +208,31 @@ By passing in a course sequence object, you can get a downloadable link to an ex
 
 - Any extra properties in the courseSequenceObject will be ignored.
 
+#### exportType (required, string)
+
+- The type of export you want to perform.
+
+- Two possible values: `list` or `table`. Choosing the list option will format the resulting pdf as a list and generate a markdown (.md) file with the same name as the pdf. Choosing the table option will format it as a table and generate an html (.html) file with the same name as the pdf.
+
+#### programName (optional, string)
+
+- The name of the program associated with the sequence you're currently exporting
+
+- If present, will be added in bold to the top of the exported page, regardless of the chosen `exportType`.
+
 ### Expected response format:
 
 - If the request succeeds, the response body will be an object containing the following property:
 
 #### exportPath (string)
 
-- Url from which the PDF version of the sequence can be exported. By replacing the file extension in the url from .pdf to .md, the url can be used to alternatively download a markdown version of the sequence.
+- Url from which the PDF version of the sequence can be exported. By replacing the file extension in the url from .pdf to .md (list) or .html (table), the url can be used to alternatively download a markdown or html version of the sequence, respectively.
 
-### Example:
+### Example 1 - export as list:
 
 Request
 ```
-curl -H "Content-Type: application/json" -X POST -d '{"courseSequenceObject":{"yearList":[{"winter":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Object-Oriented Programming II","credits":"3.5","code":"COMP 249"},{"isElective":"true","electiveType":"Science","code":""}]},"fall":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Object-Oriented Programming I","credits":"3.5","code":"COMP 248"},{"isElective":"false","electiveType":"","name":"Professional Practice and Responsibility","credits":"1.5","code":"ENGR 201"}]},"summer":{"isWorkTerm":"true","courseList":[]}},{"winter":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Capstone Software Engineering Design Project","credits":"4","code":"SOEN 490"},[{"isElective":"false","electiveType":"","name":"Advanced Game Development","credits":"4","code":"COMP 476","isSelected":false},{"isElective":"false","electiveType":"","name":"Advanced Program Design with C++","credits":"4","code":"COMP 345","isSelected":true},{"isElective":"true","electiveType":"Program","code":"","isSelected":false}]]},"fall":{"isWorkTerm":"false","courseList":[]},"summer":{"isWorkTerm":"false","courseList":[]}}]}}' http://conucourseplanner.online/api/export
+curl -H "Content-Type: application/json" -X POST -d '{"exportType":"list","programName":"Software Engineering","courseSequenceObject":{"yearList":[{"winter":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Object-Oriented Programming II","credits":"3.5","code":"COMP 249"},{"isElective":"true","electiveType":"Science","code":""}]},"fall":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Object-Oriented Programming I","credits":"3.5","code":"COMP 248"},{"isElective":"false","electiveType":"","name":"Professional Practice and Responsibility","credits":"1.5","code":"ENGR 201"}]},"summer":{"isWorkTerm":"true","courseList":[]}},{"winter":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Capstone Software Engineering Design Project","credits":"4","code":"SOEN 490"},[{"isElective":"false","electiveType":"","name":"Advanced Game Development","credits":"4","code":"COMP 476","isSelected":false},{"isElective":"false","electiveType":"","name":"Advanced Program Design with C++","credits":"4","code":"COMP 345","isSelected":true},{"isElective":"true","electiveType":"Program","code":"","isSelected":false}]]},"fall":{"isWorkTerm":"false","courseList":[]},"summer":{"isWorkTerm":"false","courseList":[]}}]}}' http://conucourseplanner.online/api/export
 ```
 Click [here](https://github.com/stumash/CoursePlanner/blob/master/docs/apiSamples/exportRequestSample.json) for a pretty version of this json content.
 
@@ -229,10 +241,14 @@ Response
 {"exportPath":"exports/1508362359876-152.pdf"}
 ```
 
+*Note that when you actually perform the request, the generated pdf name will be different*
+
 After receiving this response, visiting the url http://www.conucourseplanner.online/exports/1508362359876-152.pdf will give you the pdf version of the exported sequence. Alternatively, replacing the url suffix from `.pdf` to `.md` and then visiting this new url (http://www.conucourseplanner.online/exports/1508362359876-152.md) yields the following text:
 
 ```
 # My Course Sequence
+
+## Software Engineering
 
 ### Fall 1
 
@@ -260,4 +276,111 @@ After receiving this response, visiting the url http://www.conucourseplanner.onl
 ### Summer 2
 
 - No Courses
+```
+
+### Example 2 - export as table:
+
+Request (same as example 1, but changed `exportType` to table)
+```
+curl -H "Content-Type: application/json" -X POST -d '{"exportType":"table","programName":"Software Engineering","courseSequenceObject":{"yearList":[{"winter":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Object-Oriented Programming II","credits":"3.5","code":"COMP 249"},{"isElective":"true","electiveType":"Science","code":""}]},"fall":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Object-Oriented Programming I","credits":"3.5","code":"COMP 248"},{"isElective":"false","electiveType":"","name":"Professional Practice and Responsibility","credits":"1.5","code":"ENGR 201"}]},"summer":{"isWorkTerm":"true","courseList":[]}},{"winter":{"isWorkTerm":"false","courseList":[{"isElective":"false","electiveType":"","name":"Capstone Software Engineering Design Project","credits":"4","code":"SOEN 490"},[{"isElective":"false","electiveType":"","name":"Advanced Game Development","credits":"4","code":"COMP 476","isSelected":false},{"isElective":"false","electiveType":"","name":"Advanced Program Design with C++","credits":"4","code":"COMP 345","isSelected":true},{"isElective":"true","electiveType":"Program","code":"","isSelected":false}]]},"fall":{"isWorkTerm":"false","courseList":[]},"summer":{"isWorkTerm":"false","courseList":[]}}]}}' http://conucourseplanner.online/api/export
+```
+Click [here](https://github.com/stumash/CoursePlanner/blob/master/docs/apiSamples/exportRequestSample.json) for a pretty version of this json content.
+
+Response
+```
+{"exportPath":"exports/1508362359876-152.pdf"}
+```
+
+*Note that when you actually perform the request, the generated pdf name will be different*
+
+The downloadable url of the pdf can be formed the same way as in example 1, but instead of replacing the suffix with `.md`, you replace it with `.html` to yield the following text:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <style>
+            table {
+                font-size: 20px;
+                width: 100%;
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+            tr > td:first-of-type {
+                font-weight: bold;
+            }
+            ol {
+                padding-left: 40px;
+            }
+            td, th {
+                border: 1px solid black;
+                text-align: center;
+            }
+            h2, h3 {
+                text-align: center;
+            }
+            p {
+                font-size: 20px;
+                font-weight: bold;
+                text-align: center;
+                padding: 6px;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>My Proposed Sequence</h2>
+        <h3>Software Engineering</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Fall</th>
+                    <th>Winter</th>
+                    <th>Summer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Year 1</td>
+                    <td>
+                        <ol>
+                            <li>COMP 248</li>
+                            <li>ENGR 201</li>
+                        </ol>
+                    </td>
+                    <td>
+                        <ol>
+                            <li>COMP 249</li>
+                            <li>Science Elective</li>
+                        </ol>
+                    </td>
+                    <td>
+                        (Work Term)
+                        <br/>No Courses
+                    </td>
+                </tr>
+                <tr>
+                    <td>Year 2</td>
+                    <td>
+                        <br/>No Courses
+                    </td>
+                    <td>
+                        <ol>
+                            <li>SOEN 490</li>
+                            <li>COMP 345</li>
+                        </ol>
+                    </td>
+                    <td>
+                        <br/>No Courses
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+        <p>Approved by: ____________________________________________</p>
+        <p>Signature:____________________________&nbsp;&nbsp;Date: ______________</p>
+    </body>
+</html>
+
 ```
