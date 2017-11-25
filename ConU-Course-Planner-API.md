@@ -204,7 +204,7 @@ By passing in a course sequence object, you can get a downloadable link to an ex
 
 - The course sequence you want to export
 
-- We have defined the format of a course sequence object in a [json-schema](http://json-schema.org/) file which you can view [here](/stumash/CoursePlanner/blob/master/webscraping/courseSequences/storing/courseSequenceSchema.json). An important difference to note is that each course object should contain the properties defined in the schema as well as `name` and `credits` properties. In the case that the entry is not a course, but is an orList (see `courseSequenceSchema.json#definitions/orList`), only courses inside this orList which have the `isSelected` property set to `true` will be put into the exported version of the sequence.
+- We have defined the format of a course sequence object in a [json-schema](http://json-schema.org/) file which you can view [here](/stumash/CoursePlanner/blob/master/webscraping/courseSequences/storing/courseSequenceSchema.json). An important difference to note is that each course object should contain the properties defined in the schema as well as `name` and `credits` properties. In the case that the entry is not a course, but is an orList (see [courseSequenceSchema.json#definitions/orList](/stumash/CoursePlanner/blob/master/webscraping/courseSequences/storing/courseSequenceSchema.json#L64)), only courses inside this orList which have the `isSelected` property set to `true` will be put into the exported version of the sequence.
 
 - Any extra properties in the courseSequenceObject will be ignored.
 
