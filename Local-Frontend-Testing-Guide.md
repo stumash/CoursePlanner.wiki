@@ -12,13 +12,15 @@ _maven does not need to be installed for this to work_
 
 ### Setting up your local server
 
-1. Start IntelliJ, go to File tab -> Settings -> Build, Execution, Deployment --> Debugger --> Built-in server and make note of the listed port number (I believe the default is 63342).
+1. Start IntelliJ, go to File tab -> Settings -> Build, Execution, Deployment --> Debugger --> Built-in server and make note of the listed port number (I believe the default is 63342). Also, check the box that reads "Allow unsigned requests" - this was sometimes needed for this to work.
 
-2. Navigate to the `conf/` folder in the location where you installed nginx (on Ubuntu mine was located at `/usr/local/nginx/conf/`). Open up the file named `nginx.conf` and replace the contents of the file with my [configuration sample file](https://github.com/stumash/CoursePlanner/blob/4f2bb6438a914553db7ef0b7269dd399a0451240/docs/nginxConfigurationSample.conf).
+2. Navigate to the `conf/` folder in the location where you installed nginx (on Ubuntu mine was located at `/usr/local/nginx/conf/`, though I think the default installation dir is `/etc/nginx`). Open up the file named `nginx.conf` and replace the contents of the file with my [configuration sample file](https://github.com/stumash/CoursePlanner/blob/4f2bb6438a914553db7ef0b7269dd399a0451240/docs/nginxConfigurationSample.conf).
 
 3. If needed, replace the port number (127.0.0.1:**63342**) on line 20 with the one you found in step 1.
 
-4. Start nginx by navigating to the location where you installed nginx and run the program:
+4. If needed, replace the url of the backend to use your own (the sample I added uses `courseplannerd`).
+
+5. Start nginx by navigating to the location where you installed nginx and run the program:
 
     On Windows (in git bash)
     ```
