@@ -18,7 +18,7 @@ _maven does not need to be installed for this to work_
 
 3. If needed, replace the port number (127.0.0.1:**63342**) on line 20 with the one you found in step 1.
 
-4. If needed, replace the url of the backend to use your own (the sample I added uses `courseplannerd`).
+4. If needed, replace the url of the backend to use your own on lines 36 and 29 of the provided sample nginx.conf file (if left unchanged, it uses `courseplannerd`).
 
 5. Start nginx by navigating to the location where you installed nginx and run the program:
 
