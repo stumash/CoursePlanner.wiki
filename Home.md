@@ -19,7 +19,7 @@ We have some rudimentary logging done by our backend via `log4j`. Normal logs (d
 
 #### 2. Our MongoDB database server
 
-- Started via `sudo mongod --dbpath=/opt/cp-course-db &` 
+- Started via `sudo mongod --auth --dbpath=/opt/cp-course-db &` 
 - View contents of db via `mongo -u username -p password --authenticationDatabase=admin` (this command starts the [mongo shell](https://docs.mongodb.com/getting-started/shell/client/))
 
 Two users are allowed to interact with the DB:
