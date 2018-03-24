@@ -32,7 +32,7 @@ The backend of our website (the REST API) communicates with this server in order
 
 We have two databases `courseplannerdb` (used only by prod version of website) and `courseplannerdb-dev` (shared by all development versions of website). Each database contains two collections:
 
-[`courseData`](/stumash/CoursePlanner/blob/master/webscraping/courseInfo/storing/courseInfoSchema.json) which represents information related to individual courses such as name, credits, pre-requisites, etc. 
+[`courseInfo`](/stumash/CoursePlanner/blob/master/webscraping/courseInfo/storing/courseInfoSchema.json) which represents information related to individual courses such as name, credits, pre-requisites, etc. 
 
 [`courseSequences`](/stumash/CoursePlanner/blob/master/webscraping/courseSequences/storing/courseSequenceSchema.json) which represents the sequence of courses recommended to students by Concordia that they should take from their first to last semester. 
 
