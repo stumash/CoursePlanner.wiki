@@ -87,7 +87,7 @@ By passing in a search query, you can get course codes in our course database wh
 
 Request
 ```
-curl -H "Content-Type: application/json" -X POST -d '{"filter":"COMP 2"}' http://conucourseplanner.online/filtercoursecodes
+curl -H "Content-Type: application/json" -X POST -d '{"filter":"COMP 2"}' http://conucourseplanner.online/api/filtercoursecodes
 ```
 Response
 ```
@@ -98,7 +98,7 @@ Response
 
 Request
 ```
-curl -H "Content-Type: application/json" -X POST -d '{"filter":"P 24"}' http://conucourseplanner.online/filtercoursecodes
+curl -H "Content-Type: application/json" -X POST -d '{"filter":"P 24"}' http://conucourseplanner.online/api/filtercoursecodes
 ```
 Response
 ```
@@ -109,7 +109,7 @@ Response
 
 Request
 ```
-curl -H "Content-Type: application/json" -X POST -d '{"filter":""}' http://conucourseplanner.online/filtercoursecodes
+curl -H "Content-Type: application/json" -X POST -d '{"filter":""}' http://conucourseplanner.online/api/filtercoursecodes
 ```
 Response
 ```
