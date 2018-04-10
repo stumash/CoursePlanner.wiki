@@ -81,7 +81,7 @@ By passing in a search query, you can get course codes in our course database wh
 
 - If the filter returns one or more matches, the course codes of the matches will be returned as an array
 
-- If you pass an empty filter, you will essentially get the first 25 courses in the db, sorted alphabetically. 
+- If you pass an empty filter, you will essentially get the first 25 courses in the db. 
 
 ### Example 1 - regular search query:
 
